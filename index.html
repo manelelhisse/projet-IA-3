@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pricing Cards</title>
+  <style>
+    :root {
+      --card-bg: #ffffff;
+      --card-border: #eaeaea;
+      --title: #111;
+      --price: #16a34a; /* green-ish */
+      --btn-bg: #1e3a8a; /* blue-700 */
+      --btn-bg-hover: #1e40af; /* blue-800 */
+      --text: #333;
+    }
+
+    .pricing-grid {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+      padding: 20px;
+    }
+
+    .card {
+      width: 300px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: 8px;
+      padding: 16px;
+      text-align: left;
+      box-shadow: 0 2px 8px rgba(0,0,0,.05);
+    }
+
+    .card-title {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--title);
+      margin: 0 0 8px;
+    }
+
+    .card-price {
+      font-size: 18px;
+      color: var(--price);
+      margin: 0 0 12px;
+    }
+
+    .features {
+      list-style: none;
+      padding-left: 0;
+      margin: 0 0 12px;
+    }
+
+    .features li {
+      padding: 6px 0;
+      border-bottom: 1px solid #eee;
+    }
+
+    .btn {
+      background: var(--btn-bg);
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--btn-bg-hover);
+    }
+
+    /* small screens */
+    @media (max-width: 700px) {
+      .pricing-grid { flex-direction: column; align-items: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="pricing-grid" id="pricing-root">
+  <!-- Cards will be rendered here -->
+</div>
+
+<script>
+  // Data-driven card definitions
+  const plans = [
+    {
+      title: "Basic Plan",
+      price: "$9.99 /month",
+      features: [
+        "1 GB Storage",
+        "Basic Support",
+        "All Core Features"
+      ],
+      cta: "Start Trial"
+    },
+    {
+      title: "Pro Plan",
+      price: "$29.99 / month",
+      features: [
+        "100 GB Storage",
+        "Priority Support",
+        "All Pro Features"
+      ],
+      cta: "Start Trial"
+    }
+    // Add more plans as needed
+  ];
+
+  // Reusable Card renderer
+  function renderCard({ title, price, features, cta }) {
+    const card = document.createElement('div');
+    card.className = 'card';
+
+    const h = document.createElement('h3');
+    h.className = 'card-title';
+    h.textContent = title;
+    card.appendChild(h);
+
+    const p = document.createElement('p');
+    p.className = 'card-price';
+    p.textContent = price;
+    card.appendChild(p);
+
+    const ul = document.createElement('ul');
+    ul.className = 'features';
+    features.forEach(f => {
+      const li = document.createElement('li');
+      li.textContent = f;
+      ul.appendChild(li);
+    });
+    card.appendChild(ul);
+
+    const btn = document.createElement('button');
+    btn.className = 'btn';
+    btn.textContent = cta;
+    card.appendChild(btn);
+
+    return card;
+  }
+
+  // Render all cards
+  const root = document.getElementById('pricing-root');
+  plans.forEach(plan => {
+    root.appendChild(renderCard(plan));
+  });
+
+</script>
+
+</body>
+</html>
